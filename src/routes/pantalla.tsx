@@ -73,37 +73,52 @@ function PickupScreen() {
     })
     .sort((a, b) => (b.listo_at ?? "").localeCompare(a.listo_at ?? ""));
 
+  // A10: diseño de Comunicación (T-006, recogida_01, 1920 × 1080). Solo presentación: mismos pedidos, mismos
+  // datos y mismo tiempo real. Fuente y colores acotados a esta pantalla; la pantalla de trabajo no cambia.
   return (
-    <main className="grid min-h-screen grid-cols-2 bg-background text-center text-foreground">
-      <div className="absolute top-6 left-8 text-sm font-semibold tracking-[0.2em] text-brand-strong uppercase">
-        <span className="mr-2 inline-block size-2 rounded-full bg-brand" />Yo Llevo la Tarta
+    <main className="relative grid min-h-screen grid-cols-2 grid-rows-[1fr_auto] text-center text-[#4A1C12]" style={{ fontFamily: FUENTE }}>
+      <style>{COOPER}</style>
+      <div className="absolute top-6 left-8 flex items-center gap-3">
+        <img src="/brand/yllt-isotipo.png" alt="Yo Llevo la Tarta" className="h-14 w-auto" />
       </div>
-      <div className="absolute top-6 right-8 text-xl font-semibold tabular-nums text-muted-foreground">
+      <div className="absolute top-6 right-8 text-2xl tabular-nums text-[#4A1C12]/60" style={{ fontFamily: "system-ui, sans-serif" }}>
         {formatClock(now)}
       </div>
       <h1 className="sr-only">Estado de los pedidos</h1>
 
-      <section className="flex flex-col items-center border-r border-border px-8 pt-24">
-        <h2 className="text-5xl font-bold tracking-wide text-muted-foreground">PREPARANDO</h2>
-        <div className="mt-12 flex flex-wrap justify-center gap-x-12 gap-y-6">
+      <section className="flex flex-col items-start bg-[#F8B6CD] px-16 pt-28">
+        <h2 className="text-[88px] leading-none">Preparando</h2>
+        <div className="mt-12 grid w-full grid-cols-2 justify-items-start gap-x-16 gap-y-6">
           {data.prep.map((p) => (
-            <span key={p.id} className="rounded-3xl bg-surface-2 px-8 py-4 text-[7rem] leading-none font-bold text-muted-foreground tabular-nums">
+            <span key={p.id} className="text-[8.5rem] leading-none tabular-nums">
               {pedidoLabel(p)}
             </span>
           ))}
         </div>
       </section>
 
-      <section className="flex flex-col items-center bg-brand-soft px-8 pt-24">
-        <h2 className="text-5xl font-bold tracking-wide text-brand-strong">LISTO</h2>
-        <div className="mt-12 flex flex-wrap justify-center gap-x-12 gap-y-6">
+      <section className="flex flex-col items-start bg-white px-16 pt-28">
+        <h2 className="text-[88px] leading-none text-[#FF4814]" style={{ textShadow: "3px 3px 0 #F8B6CD" }}>
+          Listo
+        </h2>
+        <div className="mt-12 grid w-full grid-cols-2 justify-items-start gap-x-16 gap-y-6">
           {ready.map((p) => (
-            <span key={p.id} className="animate-in zoom-in-95 fade-in rounded-3xl border-2 border-brand bg-surface px-10 py-5 text-[9rem] leading-none font-bold text-foreground tabular-nums duration-300">
+            <span
+              key={p.id}
+              className="animate-in zoom-in-95 fade-in text-[10rem] leading-none text-[#FF4814] tabular-nums duration-300"
+              style={{ textShadow: "4px 4px 0 #F8B6CD" }}
+            >
               {pedidoLabel(p)}
             </span>
           ))}
         </div>
       </section>
+      <footer className="col-span-2 flex h-24 items-center justify-center bg-[#4A1C12]">
+        <img src="/brand/yllt-isotipo.png" alt="" aria-hidden="true" className="h-10 w-auto opacity-90" />
+      </footer>
     </main>
   );
 }
+
+const FUENTE = '"Cooper Nouveau", Georgia, serif';
+const COOPER = `@font-face { font-family: "Cooper Nouveau"; src: url("/fonts/cooper-nouveau-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }`;
