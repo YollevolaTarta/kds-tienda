@@ -79,7 +79,7 @@ function PickupScreen() {
     <main className="relative grid min-h-screen grid-cols-2 grid-rows-[1fr_auto] text-center text-[#4A1C12]" style={{ fontFamily: FUENTE }}>
       <style>{COOPER}</style>
       <div className="absolute top-6 left-8 flex items-center gap-3">
-        <img src="/brand/yllt-isotipo.png" alt="Yo Llevo la Tarta" className="h-14 w-auto" />
+        <img src="/brand/yllt-sello.webp" alt="Yo Llevo la Tarta" width={600} height={590} className="h-20 w-auto" />
       </div>
       <div className="absolute top-6 right-8 text-2xl tabular-nums text-[#4A1C12]/60" style={{ fontFamily: "system-ui, sans-serif" }}>
         {formatClock(now)}
@@ -98,8 +98,9 @@ function PickupScreen() {
       </section>
 
       <section className="flex flex-col items-start bg-white px-16 pt-28">
+        {/* A10.2: textos de Comunicación (pantalla.*). */}
         <h2 className="text-[88px] leading-none text-[#FF4814]" style={{ textShadow: "3px 3px 0 #F8B6CD" }}>
-          Listo
+          ¡Listo! <span className="mt-3 block text-[40px] text-[#4A1C12]" style={{ textShadow: "none" }}>Pásate a recogerlo</span>
         </h2>
         <div className="mt-12 grid w-full grid-cols-2 justify-items-start gap-x-16 gap-y-6">
           {ready.map((p) => (
@@ -113,8 +114,13 @@ function PickupScreen() {
           ))}
         </div>
       </section>
-      <footer className="col-span-2 flex h-24 items-center justify-center bg-[#4A1C12]">
-        <img src="/brand/yllt-isotipo.png" alt="" aria-hidden="true" className="h-10 w-auto opacity-90" />
+      {data.prep.length === 0 && ready.length === 0 && (
+        <p className="absolute inset-x-0 top-1/2 mx-auto w-fit -translate-y-1/2 rounded-[32px] bg-white px-12 py-8 text-[48px] leading-tight shadow-lg">
+          Todo listo por aquí. ¿Te animas con una tarta?
+        </p>
+      )}
+      <footer className="col-span-2 flex h-24 items-center justify-center bg-[#4A1C12] text-[40px] text-[#FDE4EC]">
+        Busca tu número 🍰
       </footer>
     </main>
   );
